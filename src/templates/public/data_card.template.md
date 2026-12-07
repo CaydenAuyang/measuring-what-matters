@@ -50,4 +50,10 @@ This is agreement between AI coders. It is not a check against a human reader.
 
 See `codebook.md`. Shares in `news_attention_monthly.csv` sum to 1 across the thirteen labels for every city, month and variant.
 
-[CAYDEN TO CONFIRM: license for the dataset]
+## License
+
+The data files in this folder are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). You may share and adapt them if you give credit. The full terms are in `LICENSE` in this folder and at https://creativecommons.org/licenses/by/4.0/.
+
+Credit: Cayden Auyang, "Measuring What Matters" (2026), https://github.com/CaydenAuyang/measuring-what-matters.
+
+The values in `official_series.csv` come from the public sources named in `official_series_meta.json`. Those sources' own terms still apply to their figures.

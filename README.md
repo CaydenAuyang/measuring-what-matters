@@ -47,6 +47,10 @@ The intervals are 95% intervals from a block bootstrap. In a test on unrelated m
 | `src/` | All of the code. |
 | `logs/` | The decisions log, the run log and the BigQuery cost log. |
 
+## License for the data
+
+The data files in `data/public/` are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). The terms are in `data/public/LICENSE`. Official figures in the dataset stay under their publishers' own terms. `data/public/README.md` has the details, and a note on why the sample-size table adds up to 16 fewer labeled articles than the reported total.
+
 ## Rebuilding the results
 
 `./src/run_all.sh` rebuilds every result from the saved raw files and the saved model outputs. It downloads nothing and calls no model. The raw files and the article-level sample are not in this repository, because article-level text is not published. The code that fetched and labeled them is in `src/`.

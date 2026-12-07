@@ -24,6 +24,7 @@ The whole dataset was produced in one automated run on November 17 and 18, 2026.
 | `sample_sizes.csv`, `sample_sizes_by_city_month.csv` | How many articles GDELT held, how many passed the city filter, how many were sampled and labeled, for every outlet and month. |
 | `outlets.csv`, `search_term_sets.json` | The pre-registered outlet lists and search terms. |
 | `synthetic_test_results.json` | Tests of the analysis code on made-up series with known answers. |
+| `LICENSE` | The license for the data files: Creative Commons Attribution 4.0 International. |
 
 There is no article-level text in this dataset. It holds monthly shares, official series, and counts.
 
@@ -44,6 +45,16 @@ There is no article-level text in this dataset. It holds monthly shares, officia
 | Months of search data | 274 (2004-01 to 2026-10) |
 | Search downloads per request | 2 |
 
+### Why `sample_sizes.csv` adds up to 429,065 and not 429,081
+
+`sample_sizes.csv` counts two draws separately: the main-panel draw and the draw for the all-listed-outlets check. An article can be in both. The count of 429,081 above counts each labeled article once.
+
+Adding the labeled main-panel articles (286,155) to the labeled check-draw articles from outlets outside the main panels (142,910) gives 429,065. That sum misses articles from main-panel outlets that are in the check draw and not in the main draw. There are 16 of them, all labeled, and they are the whole difference. The same 16 separate the 435,201 sampled items from the 435,185 that the table gives by the same sum.
+
+By the sampling code (`sample_sql` in `src/gdelt_build.py`) they can only be London articles. In London a story that runs on several papers in one month is kept once. The main draw removes those copies among the 15 main-panel papers, and the check draw removes them among all 24 listed papers. The two draws therefore rank a paper's articles differently, and an article can fall inside the check draw's cap of 41 a month while falling outside the main draw's cap of 66. Hong Kong and New York have no such step, so there every check-draw article from a main-panel outlet is also in the main draw.
+
+The table has no column for articles that are in both draws, so it cannot show this. The analysis reads the article-level sample and not this table, so no result changes.
+
 ## How to rebuild it
 
 `./src/run_all.sh` rebuilds every result from the saved raw files and saved model outputs. The raw files and the article-level sample are not in the public repository. The code that fetched them is in `src/`.
@@ -57,4 +68,10 @@ There is no article-level text in this dataset. It holds monthly shares, officia
 5. Official statistics are a benchmark. They are not ground truth.
 6. Every change from the pre-registered plan is in `deliverables/deviations.md`.
 
-[CAYDEN TO CONFIRM: license for the dataset]
+## License
+
+The data files in this folder are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). You may share and adapt them if you give credit. The full terms are in `LICENSE` in this folder and at https://creativecommons.org/licenses/by/4.0/.
+
+Credit: Cayden Auyang, "Measuring What Matters" (2026), https://github.com/CaydenAuyang/measuring-what-matters.
+
+The values in `official_series.csv` come from the public sources named in `official_series_meta.json`. Those sources' own terms still apply to their figures.
