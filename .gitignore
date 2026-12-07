@@ -31,3 +31,6 @@ poster/preview/
 MORNING.md
 # Cayden's design reference files for the poster (his working files)
 poster/design_reference*
+
+# Cursor/VS Code workspace files (personal editor config)
+*.code-workspace
