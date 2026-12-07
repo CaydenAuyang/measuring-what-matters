@@ -242,7 +242,6 @@ These are facts the run could not know. Fill them in before you present, in your
 - [CAYDEN TO CONFIRM: why the study was compressed into one run]
 - [CAYDEN TO CONFIRM: why the pre-registration moved from October to November 17]
 - [CAYDEN TO CONFIRM: what these results mean for OurCityHealth] The paper's Discussion has a first draft of this paragraph (`paper/paper.md`, Section 6).
-- [CAYDEN TO CONFIRM: license for the dataset] In `data/public/README.md` and the data card.
 - [CAYDEN TO CONFIRM: the proposed cause for the case study] Every other proposed cause in the disconnection table is also marked "for Cayden to confirm."
 
 To find every open line in the project: `grep -rn "CAYDEN TO" deliverables poster paper data/public MORNING.md`
